@@ -80,6 +80,9 @@ format-jinja = """
 """
 fallback-version = "0.0.0"
 
+[tool.uv.dependency-groups]
+docs = {requires-python = ">=3.14"}
+
 [[tool.uv.index]]
 name = "testpypi"
 url = "https://test.pypi.org/simple/"
