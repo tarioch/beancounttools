@@ -397,6 +397,19 @@ Create a file called (or ending with) blockchain.yaml in your import location (e
       currency: 'LTC'
       narration: 'Some Narration'
       asset_account: 'Assets:MyCrypto:LTC'
+    - address: 'nano_SOMENANOADDRESS'
+      currency: 'XNO'
+      narration: 'Some Narration'
+      asset_account: 'Assets:MyCrypto:XNO'
+  # optional, Nano node used for XNO addresses
+  nano_rpc_url: 'https://node.somenano.com/proxy'
+
+Transactions are fetched from `Blockcypher <https://www.blockcypher.com/>`__, except for Nano (``XNO``), which
+Blockcypher does not cover. Nano transactions come from the ``account_history`` call of a
+`Nano node RPC <https://docs.nano.org/commands/rpc-protocol/#account_history>`__, by default the public node
+``https://node.somenano.com/proxy``, set ``nano_rpc_url`` to use your own node. Sends are negative, receives positive.
+The date is the node's ``local_timestamp`` (when the node saw the block), blocks the node has no timestamp for are
+skipped with a warning.
 
 
 .. code-block:: python
