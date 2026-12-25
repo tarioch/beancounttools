@@ -177,6 +177,13 @@ def test_nano_account_without_blocks(tmp_path):
     assert entries == []
 
 
+def test_nano_account_never_opened(tmp_path):
+    # rainstorm.city answers this for an account with no blocks
+    entries, _ = extract(tmp_path, {"error": "Account not found"})
+
+    assert entries == []
+
+
 def test_nano_rpc_error(tmp_path):
     with pytest.raises(ValueError, match="Bad account number"):
         extract(tmp_path, {"error": "Bad account number"})

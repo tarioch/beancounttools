@@ -46,6 +46,9 @@ def nano_account_history(rpc_url: str, account: str) -> list[dict[str, Any]]:
         response = requests.post(rpc_url, json=request, timeout=REQUEST_TIMEOUT)
         response.raise_for_status()
         result = response.json()
+        # an account that has never received a block is "Account not found" on some nodes
+        if result.get("error") == "Account not found":
+            return history
         if "error" in result:
             raise ValueError(f"Nano RPC error for {account}: {result['error']}")
         # an account without blocks returns an empty string instead of a list
