@@ -103,6 +103,27 @@ def test_nano_send_is_negative_receive_is_positive(tmp_path):
     assert request["timeout"] == REQUEST_TIMEOUT
 
 
+def test_nano_send_keeps_every_digit(tmp_path):
+    # 1234567890123456789012345678901 raw is above 2**53 and has 31 digits,
+    # more than the 28 of the default decimal context
+    raw = "1234567890123456789012345678901"
+    entries, _ = extract(
+        tmp_path,
+        {
+            "account": NANO_ADDRESS,
+            "history": [
+                block("send", raw, hash_="B" * 64),
+                block("receive", raw, hash_="C" * 64),
+            ],
+        },
+    )
+
+    assert [p.units.number for p in postings(entries)] == [
+        D("-1.234567890123456789012345678901"),
+        D("1.234567890123456789012345678901"),
+    ]
+
+
 def test_nano_entries_print_and_parse(tmp_path):
     entries, _ = extract(
         tmp_path,

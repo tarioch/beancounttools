@@ -143,7 +143,8 @@ class Importer(beangulp.Importer):
             amt = nano_raw_to_xno(block["amount"])
             if block["type"] == "send":
                 # a send reduces existing lots, an empty cost spec lets the booking pick them
-                amt = -amt
+                # copy_negate keeps every digit; unary minus would round to 28
+                amt = amt.copy_negate()
                 cost = data.CostSpec(None, None, None, None, None, False)
             else:
                 price = priceLookup.fetchPriceAmount(currency, date)
