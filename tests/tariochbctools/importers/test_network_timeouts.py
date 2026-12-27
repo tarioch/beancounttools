@@ -8,6 +8,7 @@ from tariochbctools.importers.general.network import (
     READ_TIMEOUT,
     REQUEST_TIMEOUT,
 )
+from tariochbctools.importers.nano import importer as nanoimp
 from tariochbctools.importers.nordigen import importer as nordimp
 from tariochbctools.importers.nordigen import nordigen_config
 from tariochbctools.importers.quickfile import importer as qfimp
@@ -25,6 +26,15 @@ def test_timeouts_are_finite():
     assert REQUEST_TIMEOUT == (CONNECT_TIMEOUT, READ_TIMEOUT)
     assert 0 < CONNECT_TIMEOUT < 3600
     assert 0 < READ_TIMEOUT < 3600
+
+
+def test_nano_history():
+    with patch.object(
+        nanoimp.requests, "post", return_value=response({"history": ""})
+    ) as post:
+        nanoimp.nano_account_history("http://node", "nano_1")
+
+    assert post.call_args.kwargs["timeout"] == REQUEST_TIMEOUT
 
 
 def test_nordigen_importer(tmp_path):

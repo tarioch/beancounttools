@@ -406,6 +406,38 @@ Create a file called (or ending with) blockchain.yaml in your import location (e
   CONFIG = [bcimp.Importer()]
 
 
+Nano
+----
+
+Import transactions of Nano (XNO) accounts
+
+Create a file called (or ending with) nano.yaml in your import location (e.g. downloads folder).
+
+
+.. code-block:: yaml
+
+  base_ccy: CHF
+  addresses:
+    - address: 'nano_SOMENANOADDRESS'
+      narration: 'Some Narration'
+      asset_account: 'Assets:MyCrypto:XNO'
+  # optional, defaults to the public node https://node.somenano.com/proxy
+  rpc_url: 'http://127.0.0.1:7076'
+
+Transactions come from the ``account_history`` call of a
+`Nano node RPC <https://docs.nano.org/commands/rpc-protocol/#account_history>`__, set ``rpc_url`` to use your own
+node. The commodity is ``XNO`` unless an address sets ``currency``. Sends are negative, receives positive and are
+booked at the price of the day. The date is the node's ``local_timestamp`` (when the node saw the block), blocks the
+node has no timestamp for are skipped with a warning.
+
+
+.. code-block:: python
+
+  from tariochbctools.importers.nano import importer as nanoimp
+
+  CONFIG = [nanoimp.Importer()]
+
+
 Mail Adapter
 ------------
 
