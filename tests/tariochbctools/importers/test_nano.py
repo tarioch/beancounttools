@@ -6,8 +6,8 @@ from beancount.core import data
 from beancount.core.number import D
 from beancount.parser import parser, printer
 
-from tariochbctools.importers.blockchain import importer as bcimp
 from tariochbctools.importers.general.network import REQUEST_TIMEOUT
+from tariochbctools.importers.nano import importer as nanoimp
 
 # synthetic accounts and hashes, not real ones
 NANO_ADDRESS = "nano_1111111111111111111111111111111111111111111111111111hifc8npp"
@@ -16,7 +16,6 @@ CONFIG = f"""
 base_ccy: CHF
 addresses:
   - address: '{NANO_ADDRESS}'
-    currency: 'XNO'
     narration: 'Nano wallet'
     asset_account: 'Assets:MyCrypto:XNO'
 """
@@ -41,12 +40,12 @@ def response(payload):
 
 
 def extract(tmp_path, *payloads, config=CONFIG):
-    configFile = tmp_path / "blockchain.yaml"
+    configFile = tmp_path / "nano.yaml"
     configFile.write_text(config, encoding="utf-8")
     with patch.object(
-        bcimp.requests, "post", side_effect=[response(p) for p in payloads]
+        nanoimp.requests, "post", side_effect=[response(p) for p in payloads]
     ) as post:
-        entries = bcimp.Importer().extract(str(configFile), [])
+        entries = nanoimp.Importer().extract(str(configFile), [])
     return entries, post
 
 
@@ -69,8 +68,8 @@ def postings(entries):
     ],
 )
 def test_nano_raw_to_xno_is_exact(raw, xno):
-    assert bcimp.nano_raw_to_xno(raw) == D(xno)
-    assert format(bcimp.nano_raw_to_xno(raw), "f") == xno
+    assert nanoimp.nano_raw_to_xno(raw) == D(xno)
+    assert format(nanoimp.nano_raw_to_xno(raw), "f") == xno
 
 
 def test_nano_send_is_negative_receive_is_positive(tmp_path):
@@ -97,7 +96,7 @@ def test_nano_send_is_negative_receive_is_positive(tmp_path):
     assert postings(entries)[1].cost.currency == "CHF"
 
     request = post.call_args.kwargs
-    assert post.call_args.args[0] == bcimp.NANO_DEFAULT_RPC_URL
+    assert post.call_args.args[0] == nanoimp.DEFAULT_RPC_URL
     assert request["json"]["action"] == "account_history"
     assert request["json"]["account"] == NANO_ADDRESS
     assert request["timeout"] == REQUEST_TIMEOUT
@@ -193,37 +192,21 @@ def test_nano_custom_rpc_url(tmp_path):
     _, post = extract(
         tmp_path,
         {"history": []},
-        config=CONFIG + "nano_rpc_url: 'http://127.0.0.1:7076'\n",
+        config=CONFIG + "rpc_url: 'http://127.0.0.1:7076'\n",
     )
 
     assert post.call_args.args[0] == "http://127.0.0.1:7076"
 
 
-def test_other_currencies_still_use_blockcypher(tmp_path):
-    configFile = tmp_path / "blockchain.yaml"
-    configFile.write_text(
-        "base_ccy: CHF\naddresses:\n  - address: 'SOMEADDRESS'\n    currency: 'BTC'\n"
-        "    narration: 'Some Narration'\n    asset_account: 'Assets:MyCrypto:BTC'\n",
-        encoding="utf-8",
+def test_currency_defaults_to_xno(tmp_path):
+    entries, _ = extract(
+        tmp_path, {"history": [block("receive", "1000000000000000000000000000000")]}
     )
-    with (
-        patch.object(
-            bcimp.blockcypher,
-            "get_address_details",
-            return_value={
-                "txrefs": [
-                    {
-                        "tx_hash": "abc",
-                        "confirmed": datetime.datetime(2026, 9, 1, 10, 0),
-                        "value": 100000,
-                    }
-                ]
-            },
-        ) as details,
-        patch.object(bcimp.requests, "post") as post,
-    ):
-        entries = bcimp.Importer().extract(str(configFile), [])
 
-    details.assert_called_once_with("SOMEADDRESS", coin_symbol="btc")
-    post.assert_not_called()
-    assert entries[0].postings[0].units.number == D("0.001")
+    assert postings(entries)[0].units.currency == "XNO"
+
+
+def test_identify():
+    assert nanoimp.Importer().identify("/downloads/nano.yaml")
+    assert nanoimp.Importer().identify("/downloads/my-nano.yaml")
+    assert not nanoimp.Importer().identify("/downloads/blockchain.yaml")

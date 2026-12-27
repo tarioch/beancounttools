@@ -397,19 +397,6 @@ Create a file called (or ending with) blockchain.yaml in your import location (e
       currency: 'LTC'
       narration: 'Some Narration'
       asset_account: 'Assets:MyCrypto:LTC'
-    - address: 'nano_SOMENANOADDRESS'
-      currency: 'XNO'
-      narration: 'Some Narration'
-      asset_account: 'Assets:MyCrypto:XNO'
-  # optional, Nano node used for XNO addresses
-  nano_rpc_url: 'https://node.somenano.com/proxy'
-
-Transactions are fetched from `Blockcypher <https://www.blockcypher.com/>`__, except for Nano (``XNO``), which
-Blockcypher does not cover. Nano transactions come from the ``account_history`` call of a
-`Nano node RPC <https://docs.nano.org/commands/rpc-protocol/#account_history>`__, by default the public node
-``https://node.somenano.com/proxy``, set ``nano_rpc_url`` to use your own node. Sends are negative, receives positive.
-The date is the node's ``local_timestamp`` (when the node saw the block), blocks the node has no timestamp for are
-skipped with a warning.
 
 
 .. code-block:: python
@@ -417,6 +404,38 @@ skipped with a warning.
   from tariochbctools.importers.blockchain import importer as bcimp
 
   CONFIG = [bcimp.Importer()]
+
+
+Nano
+----
+
+Import transactions of Nano (XNO) accounts
+
+Create a file called (or ending with) nano.yaml in your import location (e.g. downloads folder).
+
+
+.. code-block:: yaml
+
+  base_ccy: CHF
+  addresses:
+    - address: 'nano_SOMENANOADDRESS'
+      narration: 'Some Narration'
+      asset_account: 'Assets:MyCrypto:XNO'
+  # optional, defaults to the public node https://node.somenano.com/proxy
+  rpc_url: 'http://127.0.0.1:7076'
+
+Transactions come from the ``account_history`` call of a
+`Nano node RPC <https://docs.nano.org/commands/rpc-protocol/#account_history>`__, set ``rpc_url`` to use your own
+node. The commodity is ``XNO`` unless an address sets ``currency``. Sends are negative, receives positive and are
+booked at the price of the day. The date is the node's ``local_timestamp`` (when the node saw the block), blocks the
+node has no timestamp for are skipped with a warning.
+
+
+.. code-block:: python
+
+  from tariochbctools.importers.nano import importer as nanoimp
+
+  CONFIG = [nanoimp.Importer()]
 
 
 Mail Adapter

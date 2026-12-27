@@ -2,13 +2,13 @@
 
 from unittest.mock import MagicMock, patch
 
-from tariochbctools.importers.blockchain import importer as bcimp
 from tariochbctools.importers.general import mailAdapterImporter
 from tariochbctools.importers.general.network import (
     CONNECT_TIMEOUT,
     READ_TIMEOUT,
     REQUEST_TIMEOUT,
 )
+from tariochbctools.importers.nano import importer as nanoimp
 from tariochbctools.importers.nordigen import importer as nordimp
 from tariochbctools.importers.nordigen import nordigen_config
 from tariochbctools.importers.quickfile import importer as qfimp
@@ -28,11 +28,11 @@ def test_timeouts_are_finite():
     assert 0 < READ_TIMEOUT < 3600
 
 
-def test_blockchain_nano_history():
+def test_nano_history():
     with patch.object(
-        bcimp.requests, "post", return_value=response({"history": ""})
+        nanoimp.requests, "post", return_value=response({"history": ""})
     ) as post:
-        bcimp.nano_account_history("http://node", "nano_1")
+        nanoimp.nano_account_history("http://node", "nano_1")
 
     assert post.call_args.kwargs["timeout"] == REQUEST_TIMEOUT
 
