@@ -37,8 +37,8 @@ class Importer(beangulp.Importer):
         return ""
 
     def __init__(self, *args: Any, **kwargs: Any):
-        if "profileId" in kwargs:
-            self.profileId = kwargs.pop("profileId")
+        # without a profile id, extract() uses the first profile of the account
+        self.profileId = kwargs.pop("profileId", None)
         if "startDate" in kwargs:
             self.startDate = kwargs.pop("startDate")
         else:
@@ -59,6 +59,7 @@ class Importer(beangulp.Importer):
     # MIT license
     def _get_statement(
         self,
+        profile_id: int | str,
         currency: str,
         base_url: str,
         statement_type: str = "FLAT",
@@ -75,7 +76,7 @@ class Importer(beangulp.Importer):
         url = (
             base_url
             + "/v3/profiles/"
-            + str(self.profileId)
+            + str(profile_id)
             + "/borderless-accounts/"
             + str(self.accountId)
             + "/statement.json?"
@@ -99,6 +100,7 @@ class Importer(beangulp.Importer):
             self.one_time_token = r.getheader("x-2fa-approval")
             self.signature = self._do_sca_challenge()
             return self._get_statement(
+                profile_id=profile_id,
                 currency=currency,
                 base_url=base_url,
                 statement_type=statement_type,
@@ -134,18 +136,19 @@ class Importer(beangulp.Importer):
         self.private_key_path = config["privateKeyPath"]
 
         headers = {"Authorization": "Bearer " + self.api_token}
-        if not self.profileId:
+        profile_id = self.profileId
+        if not profile_id:
             r = requests.get(
                 "https://api.transferwise.com/v1/profiles",
                 headers=headers,
                 timeout=REQUEST_TIMEOUT,
             )
             profiles = r.json()
-            self.profileId = profiles[0]["id"]
+            profile_id = profiles[0]["id"]
 
         r = requests.get(
             "https://api.transferwise.com/v1/borderless-accounts",
-            params={"profileId": self.profileId},
+            params={"profileId": profile_id},
             headers=headers,
             timeout=REQUEST_TIMEOUT,
         )
@@ -161,6 +164,7 @@ class Importer(beangulp.Importer):
             else:
                 account_name = baseAccount + accountCcy
             transactions = self._get_statement(
+                profile_id=profile_id,
                 currency=accountCcy,
                 base_url=base_url,
                 statement_type="FLAT",
