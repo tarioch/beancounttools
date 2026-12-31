@@ -231,7 +231,7 @@ wheels = [
 
 [[package]]
 name = "camelot-py"
-version = "2.2.0"
+version = "2.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -244,9 +244,9 @@ dependencies = [
     { name = "pypdfium2" },
     { name = "tabulate" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/eb/90/ad3baeb15344a1d8fe1d14d84b6766fb9516c13c1f6da7dd39c5325d1ca7/camelot_py-2.2.0.tar.gz", hash = "sha256:840cfe44ab2b5dc6b4360d28de55a2fbd6802ab18d12515cfbfc7596cf5547ff", size = 145176, upload-time = "2026-11-21T19:25:46.02Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b2/b7/e2250b908c03b2e9be27e21794b053c6ed82e8fddc3eefc09cfa42ad0789/camelot_py-2.3.0.tar.gz", hash = "sha256:5377dc8d759f0e60a91b242aca74151c618e93e58ed688fe31c6fc9fa1ac4f46", size = 162790, upload-time = "2026-12-19T13:44:55.998Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6b/f2/88dda12727f9299fa6de3b0e90feb2fd1d6cdb6b0d52bcf5ce97ce227d7a/camelot_py-2.2.0-py3-none-any.whl", hash = "sha256:dab3d50d99d502d9553c5c62d1014f4be3af10d0a7d81885e6dade8b305e0ad9", size = 115132, upload-time = "2026-11-21T19:25:44.662Z" },
+    { url = "https://files.pythonhosted.org/packages/ac/aa/c5b7b1fa39b5692450ef461df098dbcaef17e0cf1f29a927e77b54250b0a/camelot_py-2.3.0-py3-none-any.whl", hash = "sha256:583d59b2f616d71e958c7f36782f6595eedaba34f989c8a2a9207be8ac8eb239", size = 121249, upload-time = "2026-12-19T13:44:54.771Z" },
 ]
 
 [[package]]
@@ -1355,11 +1355,11 @@ wheels = [
 
 [[package]]
 name = "pypdf"
-version = "7.4.1"
+version = "7.4.2"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/a3/55/7918ddc750266280cd85ed9d059f429e1130fd4e40b33641217e05b211c0/pypdf-7.4.1.tar.gz", hash = "sha256:b4bea2fabd23f45eb2857fa96260314b8303e65d9d2e616b73f7ab81147724b8", size = 7299631, upload-time = "2026-12-17T14:23:33.751Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/34/eb/29d0fc2724ebf0d78be78e6d3f48b2eb3bb44440136b666a0becc2ce99b9/pypdf-7.4.2.tar.gz", hash = "sha256:f1051628b0743fbbb547b7d2a2cfac8a66dafd038605502b8a0f5fd815ce9f59", size = 7301874, upload-time = "2026-12-19T09:25:11.256Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/98/7f/2652eb83be862f3486bbebd884f1a5418ee3cc8f771247348b3874548811/pypdf-7.4.1-py3-none-any.whl", hash = "sha256:0704ea479dc0c794e559dfc90fa0855abf13b92dc3a8c67ceef09b77b822391a", size = 440882, upload-time = "2026-12-17T14:23:31.906Z" },
+    { url = "https://files.pythonhosted.org/packages/22/9e/d1dfa9f3fe72390050fff365c34137aab93f9d46771046fdd33ba0281ada/pypdf-7.4.2-py3-none-any.whl", hash = "sha256:50c057d2928b337757944aff50d9da4f72666381f9f94f3684f490f1380bd3f7", size = 441183, upload-time = "2026-12-19T09:25:08.781Z" },
 ]
 
 [[package]]
