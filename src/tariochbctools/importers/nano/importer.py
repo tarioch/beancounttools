@@ -15,7 +15,7 @@ from tariochbctools.importers.general.network import REQUEST_TIMEOUT
 from tariochbctools.importers.general.priceLookup import PriceLookup
 
 DEFAULT_CURRENCY = "XNO"
-DEFAULT_RPC_URL = "https://node.somenano.com/proxy"
+DEFAULT_RPC_URL = "https://rainstorm.city/api"
 PAGE_SIZE = 500
 # 1 XNO = 10^30 raw
 RAW_DIGITS = 30

@@ -421,7 +421,7 @@ Create a file called (or ending with) nano.yaml in your import location (e.g. do
     - address: 'nano_SOMENANOADDRESS'
       narration: 'Some Narration'
       asset_account: 'Assets:MyCrypto:XNO'
-  # optional, defaults to the public node https://node.somenano.com/proxy
+  # optional, defaults to the public node https://rainstorm.city/api
   rpc_url: 'http://127.0.0.1:7076'
 
 Transactions come from the ``account_history`` call of a
